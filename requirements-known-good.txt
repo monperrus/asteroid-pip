@@ -1,0 +1,28 @@
+# Versions verified installing + importing + functionally exercising on the
+# live Huawei Watch 2 (AsteroidOS sawfish, armv7vehf-neon, Python 3.13.4).
+# See plan-pypi.md Phase 1/2 and HOWTO.md "Install pip packages" for the
+# test performed on each. Source = index the wheel actually came from.
+#
+# name==version                # source     # notes
+
+# --- pure Python (PyPI) ---
+requests==2.34.2                # PyPI
+urllib3==2.7.0                  # PyPI       (requests dep)
+certifi==2026.7.22              # PyPI       (requests dep)
+idna==3.19                      # PyPI       (requests dep)
+charset-normalizer==3.5.1       # PyPI       (requests dep)
+bleak==0.18.1                   # PyPI       install proof only; needs D-Bus perms to be useful.
+                                 #            NOT 3.0.2: its dbus-fast>=1.83.0 pin doesn't exist
+                                 #            on PyPI (latest 1.17.0), currently unresolvable.
+async-timeout==4.0.3             # PyPI       (bleak 0.18.1 dep)
+dbus-fast==1.17.0               # PyPI       (bleak 0.18.1 dep, pure Python)
+pycparser==3.0                  # PyPI       (cffi dep, pure Python)
+
+# --- ARM C extensions (piwheels) ---
+msgpack==1.2.2                  # piwheels   cp313-cp313-linux_armv7l, no extra sonames
+cffi==2.1.1                     # piwheels   cp313-cp313-linux_armv7l, needs libffi.so.8 (present)
+cryptography==50.0.1            # piwheels   cp313-abi3-linux_armv7l, needs libssl.so.3/libcrypto.so.3 (present)
+
+# --- refused, do not retry without a plan change ---
+# numpy   piwheels linux_armv7l wheel needs libopenblas.so.0, not in the opkg
+#         feed. Tier-3 (cross-build) candidate only.

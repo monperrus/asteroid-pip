@@ -1,0 +1,15 @@
+# ipks installed on the watch by plan-pypi.md Phase 0, pinned here because
+# the AsteroidOS nightly feed is rolling and unversioned (see plan-pypi.md,
+# 'The glibc / feed version drift'). Installed with 'opkg install --nodeps'
+# after verifying each package's highest referenced GLIBC_ symbol is <= 2.41
+# (the watch's installed glibc), bypassing only the synthetic libc6 >= 2.42
+# floor that OE's shlibs stamps on every package.
+#
+# file  url  sha256  date_fetched  max_glibc_symbol  reason
+python3-ensurepip.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-ensurepip_3.13.12-r0_armv7vehf-neon.ipk 7f3c02f5d5f1c51487c6c352dab9efe713581fe4acecfcb62c748b295e7890f9 2026-09-03
+python3-sqlite3.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-sqlite3_3.13.12-r0_armv7vehf-neon.ipk eb8eb9795f51f5134cba781d133c825e0b99812d3bf3a85dfa33878a051436f2 2026-09-03
+python3-image.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-image_3.13.12-r0_armv7vehf-neon.ipk 0882c5b26bff21c959a4809728abe49864c21091d45aeb3540907b01545543cc 2026-09-03
+python3-tomllib.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-tomllib_3.13.12-r0_armv7vehf-neon.ipk 3deeec07f9ceecb95b23e0dea60aedcfefbd0a1a6d3aac877366f7870f5a155c 2026-09-03
+python3-mmap.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-mmap_3.13.12-r0_armv7vehf-neon.ipk da653890278d6d66980caa5e35404aac42f06fe2d3c2776a0c995b35b59a13d1 2026-09-03
+python3-xmlrpc.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-xmlrpc_3.13.12-r0_armv7vehf-neon.ipk 44bd03cbd5344095f9b478820b89626cc5af8f6f77e27ea569ba257d0af8b036 2026-09-03
+python3-terminal.ipk https://release.asteroidos.org/nightlies/ipk/armv7vehf-neon/python3-terminal_3.13.12-r0_armv7vehf-neon.ipk 4042d0cc940cd7768a6e0844f08c8bd038b333690afb1ef51ed8cd4dbab6563e 2026-09-03
