@@ -241,9 +241,14 @@ under 50 MB free (`--min-free-mb`, default 50).
 ### With `asteroid-pip`
 
 ```sh
-pip install -e '.[dev]'          # once, on the host, from this directory
+pip install git+https://github.com/monperrus/asteroid-pip   # once, on the host
+asteroid-pip snapshot-sonames    # once, and after any opkg change on the watch
 asteroid-pip install requests msgpack cryptography
 ```
+
+From a checkout, `pip install -e '.[dev]'` instead; the checkout already has a
+`watch-sonames.txt` for the Huawei Watch 2, so `snapshot-sonames` is only needed
+for another watch or after opkg changes.
 
 This resolves each package (PyPI + piwheels), runs the ABI gate on every
 compiled extension in every wheel (see below), refuses before touching the
@@ -261,10 +266,12 @@ asteroid-pip install <req>...        # the full pipeline
 Global flags (`--json`, `--serial`, `--sonames`, `--glibc-ceiling`) go
 *before* the subcommand name, e.g. `asteroid-pip --json install requests`.
 
-`watch-sonames.txt` in this directory is a snapshot of `ls /lib /usr/lib` on
-the watch, used to decide whether a wheel's `NEEDED` libraries are actually
-present. Regenerate it after any opkg changes with
-`asteroid-pip snapshot-sonames`.
+`watch-sonames.txt` is a snapshot of `ls /lib /usr/lib` on the watch (files,
+whatever installed them; subdirectories are not listed), used to decide whether
+a wheel's `NEEDED` libraries are actually present. It lives next to the
+`asteroid_pip` package: in a checkout that is this directory, which ships one;
+a `pip install git+…` has none until `asteroid-pip snapshot-sonames` writes it.
+Regenerate it after any opkg changes.
 
 ### The ABI gate, and why it exists
 
